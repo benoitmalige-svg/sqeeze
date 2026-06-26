@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "xcudcxad3b");
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch first — Benoit Malige</title>
+  <meta name="description"
+    content="15 minutes on the gap between who you know you are and how you live. Watch first. Then decide what to do next.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5efe2;
+      --bg-soft: #ebe3d3;
+      --rule: #d4c9b5;
+      --rule-soft: #e2d8c5;
+      --ink: #15110d;
+      --ink-mute: #5f574d;
+      --ink-soft: #8a8175;
+      --ink-faint: #b0a896;
+      --oxblood: #5c1a1f;
+      --oxblood-light: #732430;
+      --oxblood-faint: rgba(92, 26, 31, 0.06);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: #f5efe2; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+      font-weight: 400;
+      font-size: 19px;
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    ::selection { background: var(--oxblood); color: var(--bg); }
+
+    /* LAYOUT */
+    .container { max-width: 680px; margin: 0 auto; padding: 0 28px; }
+    main { padding: 96px 0 80px; }
+    @media (max-width: 640px) { main { padding: 64px 0 60px; } }
+
+    /* HEADER */
+    .tracked {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .rule { width: 48px; height: 1px; background: var(--oxblood); margin-bottom: 28px; }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .eyebrow-row .rule { width: 36px; margin: 0; }
+    .eyebrow-row .tracked { font-size: 10px; letter-spacing: 0.36em; }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 6.5vw, 60px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 32px;
+    }
+    h1 .em { font-style: italic; font-weight: 400; color: var(--oxblood); }
+
+    .dek {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.5;
+      color: var(--ink-mute);
+      margin-bottom: 56px;
+      max-width: 580px;
+      font-weight: 400;
+    }
+    @media (max-width: 640px) { .dek { font-size: 19px; margin-bottom: 44px; } }
+
+    /* VIDEO */
+    .video-wrap {
+      aspect-ratio: 16 / 9;
+      background: #0c0c0a;
+      border: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image:
+        linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.45) 100%),
+        url('https://i.ytimg.com/vi/CiaUcPeIPDo/hqdefault.jpg');
+      background-size: cover;
+      background-position: center;
+      background-color: #1a1815;
+      outline: none;
+      transition: transform 0.4s ease;
+    }
+    .video-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%);
+      z-index: 1;
+    }
+    .video-placeholder:hover { transform: scale(1.005); }
+    .video-placeholder:focus-visible { outline: 2px solid var(--oxblood); outline-offset: -8px; }
+    .video-placeholder .play-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--oxblood);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.08);
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .video-wrap:hover .play-icon { background: var(--oxblood-light); }
+    .video-placeholder:hover .play-icon { transform: scale(1.06); }
+    .video-placeholder .play-icon::before {
+      content: '';
+      border-left: 16px solid var(--bg);
+      border-top: 11px solid transparent;
+      border-bottom: 11px solid transparent;
+      margin-left: 4px;
+    }
+    .video-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-soft);
+      text-align: center;
+      margin-bottom: 56px;
+      letter-spacing: 0.01em;
+    }
+
+    /* CTAs */
+    .cta-divider {
+      width: 60%;
+      height: 1px;
+      background: var(--rule);
+      margin: 0 auto 56px;
+    }
+
+    .cta-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.45;
+      color: var(--ink-mute);
+      text-align: center;
+      margin-bottom: 40px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 26px 28px;
+      text-decoration: none;
+      transition: all 0.22s ease;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+    }
+
+    .cta-btn-primary {
+      background: var(--oxblood);
+      color: var(--bg);
+      border: 1px solid var(--oxblood);
+    }
+    .cta-btn-primary:hover {
+      background: var(--oxblood-light);
+      border-color: var(--oxblood-light);
+    }
+
+    .cta-btn-secondary {
+      background: transparent;
+      color: var(--oxblood);
+      border: 1px solid var(--oxblood);
+    }
+    .cta-btn-secondary:hover {
+      background: var(--oxblood-faint);
+    }
+
+    .cta-btn-title {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .cta-btn-sub {
+      display: block;
+      font-family: 'Crimson Pro', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.45;
+      opacity: 0.88;
+      letter-spacing: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      padding-top: 64px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 16px;
+    }
+    footer a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    footer a:hover {
+      color: var(--oxblood);
+      border-bottom-color: var(--oxblood);
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="container">
+      <div class="eyebrow-row">
+        <div class="rule"></div>
+        <div class="tracked">A note from Benoit Malige</div>
+      </div>
+
+      <h1>You already know <span class="em">who you are</span>. You just can't seem to live like it yet.</h1>
+
+      <p class="dek">15 minutes on the gap between awareness and change. Watch first. Then decide what to do next.</p>
+
+      <div class="video-wrap" id="vslWrap">
+        <div class="video-placeholder" onclick="loadVSL(event)" role="button" tabindex="0" aria-label="Play the breakdown">
+          <div class="play-icon"></div>
+        </div>
+      </div>
+      <div class="video-caption">15 minutes · watch with sound</div>
+
+      <div class="cta-divider"></div>
+
+      <p class="cta-intro">When you're done, two ways forward.</p>
+
+      <div class="cta-stack">
+        <a href="https://tally.so/r/woXLQM" class="cta-btn cta-btn-primary" target="_blank" rel="noopener">
+          <span class="cta-btn-title">See what's actually running your life</span>
+          <span class="cta-btn-sub">A 21-question diagnostic. You get a PDF of your patterns by email. Five minutes.</span>
+        </a>
+
+        <a href="https://protocol.benoitmalige.com" class="cta-btn cta-btn-secondary">
+          <span class="cta-btn-title">I'm ready. Take me to the Protocol.</span>
+          <span class="cta-btn-sub">For the people who watched all 15 minutes and already know.</span>
+        </a>
+      </div>
+
+      <footer>
+        <a href="https://benoitmalige.com">benoitmalige.com</a>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    function loadVSL(e) {
+      if (e) e.preventDefault();
+      var wrap = document.getElementById('vslWrap');
+      if (!wrap) return;
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube.com/embed/CiaUcPeIPDo?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('loading', 'lazy');
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.title = 'Watch first';
+      wrap.innerHTML = '';
+      wrap.appendChild(iframe);
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      var ph = document.querySelector('#vslWrap .video-placeholder');
+      if (ph) {
+        ph.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            loadVSL(ev);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
