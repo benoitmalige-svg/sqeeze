@@ -83,10 +83,10 @@
 
       <div class="cta-divider"></div>
 
-      <p class="cta-intro">When you're done, two ways forward.</p>
+      <p class="cta-intro" id="cta-intro">When you're done, two ways forward.</p>
 
       <div class="cta-stack">
-        <a href="https://tally.so/r/woXLQM" class="cta-btn cta-btn-primary" target="_blank" rel="noopener">
+        <a href="https://tally.so/r/woXLQM?journey=practice" id="cta-audit" class="cta-btn cta-btn-primary" target="_blank" rel="noopener">
           <span class="cta-btn-title">See what's actually running your life</span>
           <span class="cta-btn-sub">A 21-question diagnostic. You get a PDF of your patterns by email. Five minutes.</span>
         </a>
@@ -100,6 +100,16 @@
       <footer>
         <a href="https://www.benoitmalige.com/">Benoît Malige</a>
       </footer>
+      <script>
+        // People sent here from their Identity Audit report or emails (?from=audit) already have
+        // their report: don't ask them to take the audit again.
+        if (/[?&]from=audit\b/.test(location.search)) {
+          var a = document.getElementById('cta-audit');
+          if (a) a.style.display = 'none';
+          var i = document.getElementById('cta-intro');
+          if (i) i.textContent = "You already have your report. When you're done, here's the practice that goes with it.";
+        }
+      </script>
     </div>
   </main>
 
