@@ -56,6 +56,15 @@
     .cta-btn-title { display:block; font-size:16px; font-weight:500; letter-spacing:-.015em; margin-bottom:4px; }
     .cta-btn-title::after { content:' ↗'; }
     .cta-btn-sub { display:block; font-size:14px; line-height:1.45; opacity:.7; }
+    .later { margin-top:28px; padding-top:20px; border-top:1px solid var(--rule); }
+    .later-t { font-size:14px; line-height:1.5; color:var(--soft); margin-bottom:10px; }
+    .later-row { display:flex; gap:8px; }
+    .later input[type=email] { flex:1; min-width:0; background:transparent; border:1px solid var(--rule); color:var(--ink); font:inherit; font-size:15px; padding:11px 12px; border-radius:0; }
+    .later input[type=email]:focus { outline:none; border-color:#777; }
+    .later button { background:transparent; color:var(--ink); border:1px solid var(--rule); font:inherit; font-size:14px; padding:11px 14px; cursor:pointer; }
+    .later button:hover { border-color:#777; }
+    .later .hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+    .later-msg { font-size:13px; color:var(--soft); margin-top:8px; min-height:1em; }
     footer { padding-top:56px; font-family:"Geist Mono",ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:#777; }
     footer a { color:#9a9a9a; text-decoration:none; border-bottom:1px solid #333; padding-bottom:2px; }
     footer a:hover { color:#F2F0EB; }
@@ -96,6 +105,35 @@
           <span class="cta-btn-sub">For the people who watched all 15 minutes and already know.</span>
         </a>
       </div>
+
+      <form class="later" id="later" novalidate>
+        <p class="later-t">Not ready for either? I'll send you the three ideas behind this video, one a day, by email.</p>
+        <div class="later-row">
+          <input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Your email">
+          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <button type="submit">Send them</button>
+        </div>
+        <p class="later-msg" id="later-msg" role="status"></p>
+      </form>
+      <script>
+        (function () {
+          var f = document.getElementById('later'), m = document.getElementById('later-msg');
+          f.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var email = f.email.value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { m.textContent = 'That email doesn’t look right.'; return; }
+            var b = f.querySelector('button'); b.disabled = true; m.textContent = '';
+            fetch('https://me.benoitmalige.com/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email, company: f.company.value, source: 'video-notes' }) })
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                if (d && d.ok) { f.querySelector('.later-row').style.display = 'none'; m.textContent = 'Done. The first one arrives within a couple of hours.'; if (window.clarity) clarity('event', 'video_notes_signup'); }
+                else { b.disabled = false; m.textContent = 'Something went wrong. Try again in a moment.'; }
+              })
+              .catch(function () { b.disabled = false; m.textContent = 'Something went wrong. Try again in a moment.'; });
+          });
+        })();
+      </script>
 
       <footer>
         <a href="https://www.benoitmalige.com/">Benoît Malige</a>
