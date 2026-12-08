@@ -124,7 +124,7 @@
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { m.textContent = 'That email doesn’t look right.'; return; }
             var b = f.querySelector('button'); b.disabled = true; m.textContent = '';
             fetch('https://me.benoitmalige.com/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email: email, company: f.company.value, source: 'video-notes' }) })
+              body: JSON.stringify({ email: email, company: f.company.value, source: 'video-notes', origin: window.__src || document.referrer || 'direct' }) })
               .then(function (r) { return r.json(); })
               .then(function (d) {
                 if (d && d.ok) { f.querySelector('.later-row').style.display = 'none'; m.textContent = 'Done. The first one arrives within a couple of hours.'; if (window.clarity) clarity('event', 'video_notes_signup'); }
@@ -141,6 +141,22 @@
       <script>
         // People sent here from their Identity Audit report or emails (?from=audit) already have
         // their report: don't ask them to take the audit again.
+        // Attribution: carry the visitor's original source (e.g. ?utm_source=instagram&utm_campaign=secondlife)
+        // onto the Protocol link as utm_content, and onto the diagnostic as utm_* params.
+        (function () {
+          var q = new URLSearchParams(location.search), src = q.get('utm_source'), camp = q.get('utm_campaign');
+          if (!src) return;
+          var tag = src + (camp ? '-' + camp : '');
+          document.querySelectorAll('a.cta-btn').forEach(function (a) {
+            try {
+              var u = new URL(a.href);
+              if (u.hostname.indexOf('eden.so') > -1) u.searchParams.set('utm_content', tag);
+              else { u.searchParams.set('utm_source', src); if (camp) u.searchParams.set('utm_campaign', camp); u.searchParams.set('utm_medium', 'video'); }
+              a.href = u.toString();
+            } catch (e) {}
+          });
+          window.__src = tag;
+        })();
         if (/[?&]from=audit\b/.test(location.search)) {
           var a = document.getElementById('cta-audit');
           if (a) a.style.display = 'none';
