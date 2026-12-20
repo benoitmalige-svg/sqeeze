@@ -68,6 +68,13 @@
     footer { padding-top:56px; font-family:"Geist Mono",ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:#777; }
     footer a { color:#9a9a9a; text-decoration:none; border-bottom:1px solid #333; padding-bottom:2px; }
     footer a:hover { color:#F2F0EB; }
+    .downsell { margin:0 0 28px; border:1px solid var(--rule); padding:16px 18px; opacity:0; transform:translateY(8px); transition:opacity .4s ease, transform .4s ease; }
+    .downsell[hidden] { display:none; }
+    .downsell.on { opacity:1; transform:none; }
+    .downsell-t { font-size:15px; line-height:1.5; color:#F2F0EB; margin:0 0 4px; }
+    .downsell-s { font-size:14px; line-height:1.5; color:var(--soft); margin:0 0 12px; }
+    .downsell a { display:inline-block; color:#F2F0EB; text-decoration:none; border-bottom:1px solid #777; padding-bottom:2px; font-size:14px; }
+    .downsell a:hover { border-color:#F2F0EB; }
   </style>
 </head>
 
@@ -89,6 +96,11 @@
         </div>
       </div>
       <div class="video-caption"><span>15 minutes</span><span>Watch with sound</span></div>
+      <div class="downsell" id="downsell" hidden>
+        <p class="downsell-t">Not ready for sixty days of practice?</p>
+        <p class="downsell-s">Start with the book it comes from. The Identity Tax, $29.</p>
+        <a href="https://identity-tax.benoitmalige.com/?utm_source=gap&amp;utm_medium=video&amp;utm_campaign=downsell#book" id="downsell-link">See the book</a>
+      </div>
 
       <div class="cta-divider"></div>
 
@@ -173,7 +185,8 @@
       var wrap = document.getElementById('vslWrap');
       if (!wrap) return;
       var iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube.com/embed/CiaUcPeIPDo?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      iframe.src = 'https://www.youtube.com/embed/CiaUcPeIPDo?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+      iframe.id = 'vsl';
       iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
       iframe.setAttribute('allowfullscreen', '');
       iframe.setAttribute('loading', 'lazy');
@@ -181,7 +194,33 @@
       iframe.title = 'Watch first';
       wrap.innerHTML = '';
       wrap.appendChild(iframe);
+      watchForPrice(iframe);
     }
+    // Dec 20: the book as the smaller step. The card appears just before the price is said in the video
+    // ("It's $247" comes at about 13:53 of 15:19; the card shows at 13:35), or at the end, or if someone skips past that point.
+    var PRICE_AT = 815;
+    function showDownsell(why) {
+      var d = document.getElementById('downsell');
+      if (!d || !d.hidden) return;
+      d.hidden = false; requestAnimationFrame(function () { d.classList.add('on'); });
+      try { window.clarity && window.clarity('event', 'downsell_shown'); window.clarity && window.clarity('set', 'downsell_trigger', why); } catch (e) {}
+    }
+    function watchForPrice(iframe) {
+      var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+      window.onYouTubeIframeAPIReady = function () {
+        var player = new YT.Player(iframe, { events: {
+          onReady: function () {
+            var t = setInterval(function () {
+              try { if (player.getCurrentTime() >= PRICE_AT) { showDownsell('price'); clearInterval(t); } } catch (e) {}
+            }, 1000);
+          },
+          onStateChange: function (ev) { if (ev.data === 0) showDownsell('ended'); }
+        } });
+      };
+    }
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('#downsell-link')) { try { window.clarity && window.clarity('event', 'downsell_click'); } catch (x) {} }
+    });
     document.addEventListener('DOMContentLoaded', function () {
       var ph = document.querySelector('#vslWrap .video-placeholder');
       if (ph) {
