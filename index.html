@@ -233,6 +233,19 @@
       }
     });
   </script>
+<script>
+/* Readers arriving from the Dec 23 email (?code=READER50) keep their $50 credit until Dec 31 */
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    if((q.get('code')||'').toUpperCase()!=='READER50') return;
+    if(Date.now()>=Date.UTC(2027,0,1,5,0,0)) return;
+    var dest='https://thesecondlife.eden.so/the-second-life-double-entry-protocol?code=READER50&utm_source=video&utm_medium=gap&utm_campaign='+encodeURIComponent(q.get('utm_campaign')||'reader50');
+    document.querySelectorAll('a[href*="thesecondlife.eden.so/protocol"]').forEach(function(a){ a.href=dest; });
+    if(window.clarity) window.clarity('set','offer','reader50');
+  }catch(_){}
+})();
+</script>
 </body>
 
 </html>
